@@ -1,6 +1,6 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# dependencies
+# ─── Dependencies ────────────────────────────────────────────────────────────
 /node_modules
 /.pnp
 .pnp.*
@@ -10,32 +10,72 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
-/coverage
-
-# next.js
+# ─── Build Output ────────────────────────────────────────────────────────────
 /.next/
 /out/
-
-# production
 /build
+/dist
 
-# misc
-.DS_Store
+# ─── Testing & Coverage ──────────────────────────────────────────────────────
+/coverage
+*.test.ts
+*.test.tsx
+*.spec.ts
+*.spec.tsx
+__tests__/
+__mocks__/
+
+# ─── Environment & Secrets ───────────────────────────────────────────────────
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
 *.pem
+*.key
+secrets/
+connect.js
 
-# debug
+# ─── OS & Editor Junk ────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.sublime-workspace
+
+# ─── Debug Logs ──────────────────────────────────────────────────────────────
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+*.log
 
-# env files (can opt-in for committing if needed)
-.env*
-
-# vercel
-.vercel
-
-# typescript
+# ─── TypeScript ──────────────────────────────────────────────────────────────
 *.tsbuildinfo
 next-env.d.ts
+
+# ─── Vercel / Deployment ─────────────────────────────────────────────────────
+.vercel
+
+# ─── Cache & Temp ────────────────────────────────────────────────────────────
+.cache/
+.temp/
+*.tmp
+.turbo/
+
+# ─── Package Manager Locks (keep package-lock.json, ignore others) ───────────
+yarn.lock
+pnpm-lock.yaml
+
+# ─── KEEP (SEO-related files that MUST be committed) ─────────────────────────
+# app/opengraph-image.tsx        ← OG image generator   ✓ tracked
+# app/robots.ts                  ← robots.txt            ✓ tracked
+# app/sitemap.ts                 ← sitemap.xml           ✓ tracked
+# public/favicon.ico             ← favicon               ✓ tracked
+# public/og-*.png                ← static OG images      ✓ tracked
+# public/hardware-*.png          ← product images        ✓ tracked
+# components/pos/SEOJsonLd.tsx   ← JSON-LD schema        ✓ tracked
